@@ -1,0 +1,266 @@
+:root{
+  --bg:#ffffff; --text:#1b1b1b; --muted:#666;
+  --primary:#5b001c; --primary-700:#5b001c;
+  --card:#f6f7fb; --border:#e6e7ef;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --text:#e8e8ea; --muted:#a2a2a8;
+    --card:#171923; --border:#2a2d3a;
+  }
+}
+*{ box-sizing:border-box }
+html,body{ margin:0; padding:0 }
+body{
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container{ max-width:1100px; margin:0 auto; padding:1rem }
+a:focus, button:focus, input:focus, textarea:focus{
+  outline:3px solid var(--primary);
+  outline-offset:2px;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: .5rem 1.5rem; 
+  box-sizing: border-box;
+  position: relative;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem; 
+}
+.burger {
+  font-size: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+/* Navigation */
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 2rem; 
+}
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+}
+.site-nav a:hover,
+.site-nav a:focus {
+  background: var(--card);
+}
+/* Mobile */
+@media (max-width: 768px) {
+
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    padding: .75rem;
+    border-radius: .75rem;
+    background: var(--bg);
+    position: absolute;
+    top: 80px;
+    right: 1rem;
+  }
+  /* FUNKTIONIERENDES BURGER-MENÜ */
+  #nav-toggle:checked ~ .site-header .site-nav {
+    display: flex;
+  }
+}
+/* Hero */
+.hero{ padding-block:3rem; text-align:center }
+.hero .accent{ color: var(--primary) }
+.hero p{ color: var(--muted) }
+/* Buttons */
+.button {
+  display:inline-block;
+  padding:.75rem 1rem;
+  border-radius:.6rem;
+  background:#5b001c;
+  color:#fff;
+  text-decoration:none;
+  border:none;
+  transition:filter .2s ease, transform .2s ease;
+}
+/* Grid & Cards */
+.grid{
+  display:grid; gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.cards .card{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:1rem; padding:1rem; display:flex; flex-direction:column; gap:.5rem;
+}
+.card img{
+  width:100%; height:180px; object-fit:cover; border-radius:.75rem;
+  border: 1px solid #5b001c;
+}
+.card details{
+  border:1px dashed var(--border); border-radius:.5rem; padding:.5rem;
+}
+.card details summary{ cursor:pointer; font-weight:600 }
+/* About */
+.about .avatar{ width:140px; height:140px; object-fit:cover; border-radius:50% }
+.tags{ display:flex; gap:.5rem; flex-wrap:wrap; padding:0; list-style:none }
+.tags li{ background:var(--card); border:1px solid var(--border); border-radius:999px; padding:.25rem .6rem }
+.timeline{ list-style:none; padding:0; border-left:2px solid var(--border); margin-left:1rem }
+.timeline li{ padding-left:1rem; margin:.5rem 0; position:relative }
+.timeline li::before{
+  content:''; position:absolute; left:-9px; top:.5rem;
+  width:.6rem; height:.6rem; border-radius:50%; background:var(--primary);
+}
+/* Form */
+.contact-form{ display:grid; gap:1rem; max-width:640px }
+.field{ display:grid; gap:.4rem }
+input, textarea{
+  padding:.6rem .75rem; border:1px solid var(--border); border-radius:.6rem;
+  background:var(--bg); color:var(--text);
+}
+input:focus, textarea:focus{ border-color: var(--primary) }
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important }
+}
+.cv-thumb {
+  width: 180px;
+  height: auto;
+  border: 2px solid black;
+  border-radius: .5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.accent {
+  color: #5b001c;
+}
+.site-footer {
+  border-bottom: none;
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 1.5rem;
+}
+/* HORIZONTAL TIMELINE (Desktop)                 */
+.timeline-horizontal {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1rem;
+  padding: 2rem 0;
+  white-space: nowrap;
+  overflow-x: auto;
+
+  border-top: 3px solid #e0e0e0;
+  border-bottom: 3px solid #e0e0e0;
+
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+/* Scrollbar styling */
+.timeline-horizontal::-webkit-scrollbar {
+  height: 6px;
+}
+/* EVENT ELEMENT */
+.timeline-event {
+  display: inline-block;
+  width: 250px;
+  white-space: normal;
+  position: relative;
+  padding-top: 2rem;
+}
+.timeline-event::before {
+  content: "🌳";
+  position: absolute;
+  top: -14px;
+  left: -2px;
+  font-size: 1.3rem;
+}
+/* TEXT ELEMENTS */
+.timeline-date {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #444;
+}
+.timeline-event h3 {
+  margin: 0.3rem 0 0.2rem;
+  font-size: 1.05rem;
+}
+.timeline-event p {
+  margin: 0.2rem 0;
+  color: #555;
+  line-height: 1.45;
+}
+/* TITLE ABOVE TIMELINE */
+.timeline-title {
+  margin-top: 4rem;
+}
+/* RESPONSIVE TIMELINE (Mobile) */
+@media (max-width: 700px) {
+  .timeline-horizontal {
+    display: block;
+    overflow: visible;
+
+    border-top: none;
+    border-bottom: none;
+    border-left: 3px solid #ccc;
+
+    padding-left: 20px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .timeline-event {
+    width: auto;
+    margin-bottom: 2rem;
+    padding-top: 0;
+  }
+
+  .timeline-event::before {
+    top: 2px;
+    left: -23px;
+  }
+}
+.linkbutton {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000000;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid #000000;
+  transition: 0.2s ease;
+}
+.linkbutton:hover {
+  color: #000000;
+  border-bottom-color: #000000;
+  transform: translateX(3px);
+}
+.download-section {
+  text-align: center;
+  margin: 3rem 0;
+}
+.download-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #8B0F2E; 
+}
+.pdf-preview img {
+  width: 220px;     
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+/* Hover-Effekt */
+.pdf-preview img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+.hero h2 {
+  font-weight: 400; 
+}
